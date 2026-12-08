@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pequeños Triunfadores 2026 · Invitación</title>
+    <meta name="theme-color" content="#430610" />
+    <meta
+      property="og:title"
+      content="Pequeños Triunfadores 2026 · Invitación"
+    />
+    <meta
+      property="og:description"
+      content="I.E. Fe y Alegría · 20 de diciembre"
+    />
+    <meta
+      property="og:image"
+      content="https://TU-DOMINIO.vercel.app/img/head.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Cinzel:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <canvas id="fx"></canvas>
+    <div id="gate">
+      <div class="logo">
+        <img
+          src="img/insignia.png"
+          alt="Insignia del colegio"
+          onerror="this.remove()"
+        />
+      </div>
+      <p class="cap">Estás invitado</p>
+      <p class="tw" id="tw" aria-label="Pequeños Triunfadores"></p>
+      <p class="cap sub">Promoción 2026</p>
+      <button class="btn" id="open">Abrir invitación</button>
+    </div>
+    <button id="mus" aria-label="Activar o silenciar música">🔊</button>
+
+    <header id="hero">
+      <div class="ph">
+        <div
+          class="bg"
+          style="
+            background-image:
+              url(&quot;img/cabecera.jpg&quot;),
+              linear-gradient(170deg, #c8202f, #7a0c19 55%, #430610);
+          "
+        ></div>
+        <div class="hc">
+          <p class="cap" style="--i: 0">Celebramos nuestra promoción</p>
+          <h1 class="scr" style="--i: 1">Pequeños Triunfadores</h1>
+          <p class="cap d" style="--i: 2">20 · Diciembre · 2026</p>
+          <p class="cap d" style="--i: 3; margin-top: 8px; opacity: 0.85">
+            I.E. Fe y Alegría · Inicial
+          </p>
+        </div>
+      </div>
+      <div class="pn">
+        <p>Promoción Pequeños Triunfadores 2026</p>
+        <span class="hrt">♥</span>
+      </div>
+    </header>
+
+    <section class="band white">
+      <div class="in">
+        <h2 class="scr rv">Nos complace invitarte</h2>
+        <div class="ln rv"></div>
+        <p class="txt rv">
+          Con inmensa alegría culminamos esta hermosa etapa de nuestro nivel
+          inicial.
+        </p>
+        <p class="txt rv">
+          Nos honra invitarte a compartir con nosotros la ceremonia y la fiesta
+          de nuestros pequeños triunfadores.
+        </p>
+        <p class="txt rv" style="color: var(--blue)">
+          Tu presencia hará este recuerdo aún más especial.
+        </p>
+        <div class="stf rv">
+          <p class="cap">Padrino</p>
+          <p class="pr">Jesús Michael Loayza Santiago</p>
+          <p class="cap">Madrina</p>
+          <p class="pr">Evelin Karolina Sánchez Echegaray</p>
+          <p class="cap">Maestra</p>
+          <p class="pr">Flor Beltrán Castilla</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band blue">
+      <div class="in">
+        <h2 class="scr rv">Falta muy poco</h2>
+        <div class="ln rv"></div>
+        <div class="cd rv">
+          <div><b id="d">0</b><span>Días</span></div>
+          <div><b id="h">0</b><span>Horas</span></div>
+          <div><b id="m">0</b><span>Min</span></div>
+          <div><b id="s">0</b><span>Seg</span></div>
+        </div>
+        <div class="row rv" style="margin-top: 34px">
+          <a
+            class="btn"
+            target="_blank"
+            rel="noopener"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Promoci%C3%B3n+Peque%C3%B1os+Triunfadores+-+I.E.+Fe+y+Alegr%C3%ADa&dates=20261220T210000Z/20261221T020000Z&location=Sal%C3%B3n+de+recepciones+Aida,+Av.+Grocio+Prado+361,+Pueblo+Nuevo,+Chincha"
+            >Guardar en calendario</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="band mist">
+      <div class="in">
+        <h2 class="scr rv">Nuestros pequeños triunfadores</h2>
+        <div class="ln rv"></div>
+        <p class="hint rv">Toca la foto para verla en grande</p>
+        <div class="gal rv">
+          <div
+            class="gstage"
+            id="gstage"
+            tabindex="0"
+            aria-label="Fotos de la promoción"
+          ></div>
+          <button class="gb gp" id="pv" aria-label="Foto anterior">‹</button>
+          <button class="gb gn" id="nx" aria-label="Foto siguiente">›</button>
+        </div>
+        <div class="thumbs rv" id="thumbs"></div>
+        <div class="pb"><i id="pbi"></i></div>
+        <p class="cnt" id="cnt"></p>
+      </div>
+    </section>
+    <div id="lb" role="dialog" aria-label="Foto ampliada">
+      <img id="lbi" alt="" /><button aria-label="Cerrar">×</button>
+    </div>
+
+    <section class="band blue">
+      <div class="in">
+        <h2 class="scr rv">Programa</h2>
+        <div class="ln rv"></div>
+        <div class="tl">
+          <div class="rv">
+            <b>4:00 pm</b>
+            <article>
+              <h3>Recepción</h3>
+              <span>Bienvenida y acomodo de familias e invitados</span>
+            </article>
+          </div>
+          <div class="rv">
+            <b>4:30 pm</b>
+            <article>
+              <h3>Ingreso de los triunfadores</h3>
+              <span>Nuestros pequeños entran con música y alegría</span>
+            </article>
+          </div>
+          <div class="rv">
+            <b>5:00 pm</b>
+            <article>
+              <h3>Palabras de los padrinos</h3>
+              <span>Un momento de gratitud y despedida</span>
+            </article>
+          </div>
+          <div class="rv">
+            <b>5:30 pm</b>
+            <article>
+              <h3>Entrega de diplomas</h3>
+              <span>Recuerdos y regalos de los padrinos</span>
+            </article>
+          </div>
+          <div class="rv">
+            <b>6:15 pm</b>
+            <article>
+              <h3>Baile con sus padres</h3>
+              <span>Un vals y un abrazo muy especial</span>
+            </article>
+          </div>
+          <div class="rv">
+            <b>7:00 pm</b>
+            <article>
+              <h3>Brindis y compartir</h3>
+              <span>Celebramos juntos esta etapa</span>
+            </article>
+          </div>
+        </div>
+        <p
+          class="rv"
+          style="opacity: 0.75; margin-top: 14px; font-size: 0.9rem"
+        >
+          Horarios referenciales
+        </p>
+      </div>
+    </section>
+
+    <section class="band white">
+      <div class="in">
+        <h2 class="scr rv">¿Dónde será?</h2>
+        <div class="ln rv"></div>
+        <div class="card rv">
+          <p class="scr">Salón de Recepciones Aida</p>
+          <p class="cap" style="margin: 8px 0">
+            Av. Grocio Prado N.º 361 · Pueblo Nuevo · Chincha
+          </p>
+          <p style="margin-bottom: 18px">
+            Domingo 20 de diciembre · 4:00 p. m.
+          </p>
+          <a
+            class="btn rb"
+            target="_blank"
+            rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&query=Salon+de+Recepciones+Aida+Av+Grocio+Prado+361+Pueblo+Nuevo+Chincha+Peru"
+            >Cómo llegar</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="band mist">
+      <div class="in">
+        <h2 class="scr rv">Detalles</h2>
+        <div class="ln rv"></div>
+        <div class="g3">
+          <div class="rv">
+            <i aria-hidden="true">👔</i>
+            <h3>Vestimenta</h3>
+            <p>Elegante para todos los invitados.</p>
+          </div>
+          <div class="rv">
+            <i aria-hidden="true">⭐</i>
+            <h3>Protagonistas</h3>
+            <p>
+              Nuestros pequeños triunfadores son los protagonistas de la tarde.
+            </p>
+          </div>
+          <div class="rv">
+            <i aria-hidden="true">⏰</i>
+            <h3>Puntualidad</h3>
+            <p>Llega unos minutos antes de las 4:00 p. m.</p>
+          </div>
+          <div class="rv">
+            <i aria-hidden="true">📸</i>
+            <h3>Fotos</h3>
+            <p>Habrá un espacio para el recuerdo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band blue" id="rsvp">
+      <div class="in">
+        <h2 class="scr rv">Confirma tu asistencia</h2>
+        <div class="ln rv"></div>
+        <form class="rv" onsubmit="return false;">
+          <label
+            >Tu nombre<input
+              id="nm"
+              placeholder="Nombre y apellido"
+              autocomplete="name"
+          /></label>
+          <label
+            >Personas que asistirán<select id="ng">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select></label
+          >
+          <div class="row">
+            <button class="btn" id="yes" type="button">Sí, asistiré</button>
+            <button class="btn ol" id="no" type="button">No podré ir</button>
+          </div>
+          <div class="row" style="margin-top: 0">
+            <button class="btn ol" id="sh" type="button">
+              Compartir invitación
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer
+      class="band blue"
+      style="padding-bottom: 100px; background: #430610"
+    >
+      <div class="in rv">
+        <p class="scr">Gracias por ser parte de nuestra historia</p>
+        <p class="cap" style="margin-top: 14px">Pequeños Triunfadores 2026</p>
+        <p style="opacity: 0.7">I.E. Fe y Alegría · Inicial</p>
+      </div>
+    </footer>
+    <script src="index.js"></script>
+  </body>
+</html>
